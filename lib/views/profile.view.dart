@@ -150,7 +150,11 @@ class _ProfileViewState extends State<ProfileView> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             TextButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                setState(() {
+                  userPost.isLiked = !userPost.isLiked;
+                });
+              },
               icon: const Icon(Icons.thumb_up, size: 20),
               label: const Text('Like'),
               style: TextButton.styleFrom(
