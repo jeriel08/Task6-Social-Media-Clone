@@ -129,7 +129,10 @@ class _PostListState extends State<PostList> {
       children: widget.userData.userList.map((userPost) {
         return InkWell(
           onTap: () {
-            goToPage(context, ProfileView(userPost: userPost));
+            goToPage(
+              context,
+              ProfileView(userPost: userPost, userData: widget.userData),
+            );
           },
           child: showPost(userPost),
         );

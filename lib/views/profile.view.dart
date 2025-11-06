@@ -3,21 +3,57 @@ import 'package:social_media_clone/model/usercomment.dart';
 import 'package:social_media_clone/model/userdata.dart';
 import 'package:social_media_clone/model/userpost.dart';
 
-class ProfileView extends StatelessWidget {
-  ProfileView({super.key, required this.userPost});
+class ProfileView extends StatefulWidget {
+  const ProfileView({
+    super.key,
+    required this.userPost,
+    required this.userData,
+  });
 
   final UserPost userPost;
-  final UserData userData = UserData();
+  final UserData userData;
+
+  @override
+  State<ProfileView> createState() => _ProfileViewState();
+}
+
+class _ProfileViewState extends State<ProfileView> {
+  final TextEditingController _commentController = TextEditingController();
 
   final nameTxtStyle = const TextStyle(
     fontSize: 18,
     fontWeight: FontWeight.bold,
   );
+
   final boldTxtStyle = const TextStyle(fontWeight: FontWeight.bold);
+
   final boldTxtStyle1 = const TextStyle(
     fontWeight: FontWeight.bold,
     fontSize: 16,
   );
+
+  void _addComment() {
+    if (_commentController.text.isNotEmpty) {
+      final currentUser = widget.userData.myUserAccount;
+      final newComment = UserComment(
+        commenterImg: currentUser.img,
+        commenterName: currentUser.name,
+        commentTime: 'Just Now',
+        commentContent: _commentController.text,
+      );
+
+      setState(() {
+        widget.userData.commentsList.insert(0, newComment);
+        _commentController.clear();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _commentController.dispose();
+    super.dispose();
+  }
 
   Widget commentBtn(UserComment userComment) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -67,7 +103,11 @@ class ProfileView extends StatelessWidget {
     mainAxisAlignment: MainAxisAlignment.start,
     children: [
       commentPic(userComment),
-      Column(children: [commentSpace(userComment), commentBtn(userComment)]),
+      Expanded(
+        child: Column(
+          children: [commentSpace(userComment), commentBtn(userComment)],
+        ),
+      ),
     ],
   );
 
@@ -75,7 +115,7 @@ class ProfileView extends StatelessWidget {
     mainAxisAlignment: MainAxisAlignment.start,
     children: [
       const SizedBox(height: 15),
-      userCommenterLine(userPost, userComment),
+      userCommenterLine(widget.userPost, userComment),
     ],
   );
 
@@ -198,14 +238,49 @@ class ProfileView extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          userLine(userPost),
-          postImage(userPost),
-          buttons(userPost),
-          commenters(userPost),
-          ...userData.commentsList.map(
+          userLine(widget.userPost),
+          postImage(widget.userPost),
+          buttons(widget.userPost),
+          commenters(widget.userPost),
+          ...widget.userData.commentsList.map(
             (userComment) => userPostDetails(userComment),
           ),
+          SizedBox(height: 80),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          margin: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border(top: BorderSide(color: Colors.grey[300]!)),
+          ),
+          child: Row(
+            children: [
+              CircleAvatar(
+                backgroundImage: AssetImage(widget.userData.myUserAccount.img),
+                radius: 18,
+              ),
+              SizedBox(width: 10),
+              Expanded(
+                child: TextField(
+                  controller: _commentController,
+                  decoration: InputDecoration(
+                    hintText: 'Write a comment...',
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
+              IconButton(
+                onPressed: _addComment,
+                icon: Icon(Icons.send, color: Colors.blue),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
