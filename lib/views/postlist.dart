@@ -74,7 +74,7 @@ class _PostListState extends State<PostList> {
       decoration: BoxDecoration(
         image: DecorationImage(
           image: AssetImage(userPost.postImg),
-          fit: BoxFit.fill,
+          fit: BoxFit.cover,
         ),
       ),
     ),
@@ -125,19 +125,15 @@ class _PostListState extends State<PostList> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.vertical,
-      child: ListView(
-        shrinkWrap: true,
-        children: widget.userData.userList.map((userPost) {
-          return InkWell(
-            onTap: () {
-              goToPage(context, ProfileView(userPost: userPost));
-            },
-            child: showPost(userPost),
-          );
-        }).toList(),
-      ),
+    return Column(
+      children: widget.userData.userList.map((userPost) {
+        return InkWell(
+          onTap: () {
+            goToPage(context, ProfileView(userPost: userPost));
+          },
+          child: showPost(userPost),
+        );
+      }).toList(),
     );
   }
 }

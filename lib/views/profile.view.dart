@@ -165,20 +165,17 @@ class ProfileView extends StatelessWidget {
     padding: const EdgeInsets.all(10.0),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Text(userPost.postContent),
-            const SizedBox(height: 15),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                userPost.postImg,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ],
+        Text(userPost.postContent),
+        const SizedBox(height: 15),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Image.asset(
+            userPost.postImg,
+            width: double.infinity,
+            fit: BoxFit.cover,
+          ),
         ),
       ],
     ),
